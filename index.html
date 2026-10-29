@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moroccan White Gold</title>
+  <meta name="description" content="Phosphate — the white gold of Morocco.">
+  <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- 사진 파일이 아직 없으면 회색 자리표시 박스로 보이게 함 -->
+  <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('is-missing')},true);</script>
+</head>
+<body class="is-loading">
+
+  <!-- 로고 (assets/logo/logo.svg 와 같은 도형). 원 + 팔을 그린 뒤 goo 필터로 이음새를 부드럽게 녹임 -->
+  <svg class="defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="goo" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="22" result="b"/>
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 40 -18"/>
+      </filter>
+      <symbol id="mol" viewBox="540 120 860 820">
+        <g filter="url(#goo)" fill="currentColor" stroke="currentColor" stroke-linecap="round">
+          <circle cx="960" cy="580" r="168"/>
+          <circle cx="680" cy="235" r="64"/>
+          <circle cx="1268" cy="393" r="66"/>
+          <circle cx="676" cy="818" r="88"/>
+          <circle cx="1152" cy="855" r="44"/>
+          <line x1="960" y1="580" x2="680" y2="235" stroke-width="78"/>
+          <line x1="960" y1="580" x2="1268" y2="393" stroke-width="84"/>
+          <line x1="960" y1="580" x2="676" y2="818" stroke-width="118"/>
+          <line x1="960" y1="580" x2="1152" y2="855" stroke-width="52"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Loader: 사막이 흰색으로 차오르고, 다 차면 해가 뜸 ===== -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__icon" viewBox="-2 16 204 127">
+      <defs>
+        <clipPath id="loaderFill"><rect id="loaderFillRect" x="-2" y="140" width="204" height="0"/></clipPath>
+      </defs>
+      <!-- 모래언덕 모양 (테두리 + 채워지는 부분) -->
+      <path class="loader__dune-fill" clip-path="url(#loaderFill)" d="M0 96 C30 80 60 66 92 70 C120 74 150 92 200 100 L200 140 L0 140 Z"/>
+      <path class="loader__dune" d="M0 96 C30 80 60 66 92 70 C120 74 150 92 200 100 L200 140 L0 140 Z"/>
+      <path class="loader__ridge" d="M0 122 C40 112 80 96 122 100 C150 103 175 114 200 120"/>
+      <path class="loader__ridge loader__ridge--on" clip-path="url(#loaderFill)" d="M0 122 C40 112 80 96 122 100 C150 103 175 114 200 120"/>
+      <!-- 해 -->
+      <circle class="loader__sun" cx="152" cy="38" r="15"/>
+    </svg>
+    <div class="loader__meta">
+      <span class="loader__count"><span id="loaderCount">0</span>%</span>
+    </div>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- 메뉴 버튼: 누르면 아래로 내비게이션이 펼쳐짐 -->
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sideNav" data-cursor="Menu">
+    <svg class="mol"><use href="#mol"/></svg>
+  </button>
+
+  <!-- 내비게이션 휠: 마우스 휠로 고르고 클릭하면 이동 -->
+  <nav class="side-nav" id="sideNav" aria-label="Sections" data-lenis-prevent>
+    <div class="side-nav__viewport">
+      <ul class="side-nav__list">
+        <li><a href="#home">HOME</a></li>
+        <li><a href="#intro">INTRO</a></li>
+        <li><a href="#morocco">MOROCCO</a></li>
+        <li><a href="#resource">RESOURCE</a></li>
+        <li><a href="#process">PROCESS</a></li>
+        <li><a href="#processing">PROCESSING</a></li>
+        <li><a href="#uses">USES</a></li>
+        <li><a href="#footer">FOOTER</a></li>
+      </ul>
+    </div>
+    <span class="side-nav__line"></span>
+    <span class="side-nav__dot"></span>
+  </nav>
+
+  <main>
+
+    <!-- ===== 1. HOME ===== -->
+    <section class="hero" id="home">
+      <canvas class="hero__dust" aria-hidden="true"></canvas>
+      <p class="hero__title"><span>Moroccan white gold</span></p>
+
+      <!-- 움직이는 분자 로고: 원자(원)와 결합(선)을 JS가 실시간으로 움직임 -->
+      <div class="hero-logo" id="heroLogo" data-cursor="Touch">
+        <div class="hero-logo__inner">
+          <svg class="mol" viewBox="540 120 860 820" aria-hidden="true">
+            <g id="heroMol" filter="url(#goo)" fill="currentColor" stroke="currentColor" stroke-linecap="round"></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 임시 문구: 자유롭게 수정 -->
+      <h1 class="hero__headline">
+        <span class="line"><span class="line__in">Essential <b>minerals</b> for a <span class="hl"><i class="hl__bg"></i>growing world.</span></span></span>
+        <span class="line"><span class="line__in"><b>Phosphate powers</b> global agriculture, <span class="hl"><i class="hl__bg"></i>enriches our soil</span></span></span>
+        <span class="line"><span class="line__in">and fuels sustainable development <span class="hl"><i class="hl__bg"></i><b>for tomorrow.</b></span></span></span>
+      </h1>
+
+      <div class="scroll-pill">scroll</div>
+    </section>
+
+    <!-- ===== 2. INTRO ===== -->
+    <section class="intro" id="intro">
+      <div class="intro__card">
+        <div class="intro__stage">
+          <div class="media media--dark intro__media" data-ph="assets/images/intro/phosphate.jpg">
+            <img src="assets/images/intro/phosphate.jpg" alt="A pile of white phosphate powder">
+          </div>
+          <div class="intro__shade"></div>
+          <h2 class="intro__word" aria-label="MOROCCO">MOROCCO</h2>
+          <div class="intro__stat">
+            <span class="intro__num"><span id="introNum">0</span>%</span>
+            <small>of the world's known<br>phosphate rock reserves</small>
+          </div>
+          <div class="intro__copy">
+            <p class="intro__lead">Morocco holds over 70% of the world's known phosphate rock reserves, <br>making it a critical player in global agriculture and food security.</p>
+            <p class="intro__small">It is the world's leading exporter of phosphate rock and a major producer of phosphate-based synthetic fertilizers.</p>
+          </div>
+        </div>
+      </div>
+      <div class="intro__white"></div>
+    </section>
+
+    <!-- ===== 2-1. MOROCCO 소개 슬라이더 — 내용은 js/data.js (morocco) ===== -->
+    <section class="morocco" id="morocco" aria-roledescription="carousel" aria-label="About Morocco">
+      <div class="mslider">
+        <div class="mslider__stage" data-cursor="Drag"></div>   <!-- 사진·문구는 JS가 채움 -->
+        <div class="mslider__bubbles" aria-hidden="true"></div>  <!-- 유리 물방울 (돋보기) -->
+      </div>
+    </section>
+
+    <!-- ===== 3. RESOURCE (카드뉴스) — 내용은 js/data.js ===== -->
+    <section class="resource" id="resource">
+      <h2 class="resource__title">Phosphates, an important resource of Morocco</h2>
+      <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="Phosphate sites">
+        <div class="carousel__ghost" aria-hidden="true"><svg class="mol"><use href="#mol"/></svg></div>
+        <div class="carousel__track"></div>
+      </div>
+      <div class="carousel__dots" role="tablist" aria-label="Slides"></div>
+      <p class="carousel__desc" aria-live="polite"></p>
+    </section>
+
+    <!-- ===== 4. PROCESS (채굴 과정) — 내용은 js/data.js ===== -->
+    <section class="process" id="process">
+      <div class="process__lead" aria-hidden="true">
+        <svg class="mol process__ghost"><use href="#mol"/></svg>
+      </div>
+      <div class="process__pin">
+        <h2 class="process__title">Phosphate<br>mining process</h2>
+        <div class="process__body">
+          <div class="process__media"></div>
+          <div class="process__info">
+            <div class="process__icon" aria-hidden="true"></div>
+            <p class="process__name"></p>
+            <p class="process__desc"></p>
+            <a class="process__more" href="#processing" data-cursor="Go">See processing in detail ↓</a>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline__track">
+            <span class="timeline__line"><span class="timeline__fill"></span></span>
+            <span class="timeline__dot"></span>
+          </div>
+          <ol class="timeline__steps"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. PROCESSING (갤러리) — 내용은 js/data.js ===== -->
+    <section class="gallery" id="processing">
+      <div class="gallery__pin">
+        <div class="gallery__word gallery__word--top">Morocco</div>
+        <div class="gallery__strip"></div>
+        <div class="gallery__word gallery__word--bottom"><span>Phosphate</span></div>
+      </div>
+    </section>
+
+    <!-- ===== 6. USES ===== -->
+    <section class="uses" id="uses">
+      <h2 class="uses__title">Applications of Phosphates</h2>
+      <p class="uses__sub">Phosphates make up a significant part of our daily lives.<br>Meet the phosphates in our daily lives that you didn't know about</p>
+      <div class="uses__list">
+        <a class="use-card" href="sub/agriculture.html" data-cursor="Open">
+          <span class="use-card__media media media--dark" data-ph="assets/images/uses/agriculture.jpg"><img src="assets/images/uses/agriculture.jpg" alt=""></span>
+          <span class="use-card__title">Agriculture and<br>Food Production</span>
+          <svg class="use-card__arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 L34 6 M14 6 H34 V26"/></svg>
+        </a>
+        <a class="use-card" href="sub/industry.html" data-cursor="Open">
+          <span class="use-card__media media media--dark" data-ph="assets/images/uses/industry.jpg"><img src="assets/images/uses/industry.jpg" alt=""></span>
+          <span class="use-card__title">Industry and Battery<br>Advanced Industries</span>
+          <svg class="use-card__arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 L34 6 M14 6 H34 V26"/></svg>
+        </a>
+        <a class="use-card" href="sub/daily.html" data-cursor="Open">
+          <span class="use-card__media media media--dark" data-ph="assets/images/uses/daily.jpg"><img src="assets/images/uses/daily.jpg" alt=""></span>
+          <span class="use-card__title">Daily supplies</span>
+          <svg class="use-card__arrow" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34 L34 6 M14 6 H34 V26"/></svg>
+        </a>
+      </div>
+      <p class="uses__hint">Click to go</p>
+    </section>
+
+  </main>
+
+  <!-- ===== 7. FOOTER ===== -->
+  <footer class="footer" id="footer">
+    <div class="footer__word" aria-label="MOROCCO">MOROCCO</div>
+    <div class="footer__meta">
+      <span>Moroccan White Gold</span>
+      <span>Content Design Project · 2026</span>
+    </div>
+  </footer>
+
+  <!-- 가공 과정 모달 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" data-lenis-prevent>
+      <button class="modal__close" type="button" aria-label="Close" data-close data-cursor="Close">✕</button>
+      <div class="modal__media media"><img alt=""></div>
+      <div class="modal__body">
+        <p class="modal__count"></p>
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__desc"></p>
+        <div class="modal__nav">
+          <button type="button" class="modal__prev" aria-label="Previous step">←</button>
+          <button type="button" class="modal__next" aria-label="Next step">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cursor.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
