@@ -13,48 +13,80 @@
   <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('is-missing')},true);</script>
 </head>
 <body>
-  <!-- 서브페이지 틀: 내용은 아직 비어 있음 -->
+  <!-- 서브페이지 01: 농업 · 식량 — 뒤집히는 카드 -->
   <div class="page-reveal" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
   <header class="sub__head">
     <a class="sub__back" href="../index.html#uses" data-cursor="Back">← Back</a>
-    <span class="sub__crumb">Applications of Phosphates — 01</span>
   </header>
 
   <main class="sub__main">
-    <p class="sub__eyebrow">Applications 01</p>
     <h1 class="sub__title">Agriculture and<br>Food Production</h1>
-    <p class="sub__lead">Content coming soon.</p>
+    <p class="sub__lead">Without phosphorus, no plant can grow. Phosphate fertilizers give crops the energy to root, flower and bear fruit — and feed a growing world.</p>
 
     <div class="media sub__hero" data-ph="assets/images/uses/agriculture.jpg">
       <img src="../assets/images/uses/agriculture.jpg" alt="">
     </div>
 
-    <section class="sub__grid">
-      <article class="sub__block">
-        <div class="media" data-ph="sub image 01"></div>
-        <h2>Section 01</h2>
-        <p>Content coming soon.</p>
-      </article>
-      <article class="sub__block">
-        <div class="media" data-ph="sub image 02"></div>
-        <h2>Section 02</h2>
-        <p>Content coming soon.</p>
-      </article>
-      <article class="sub__block">
-        <div class="media" data-ph="sub image 03"></div>
-        <h2>Section 03</h2>
-        <p>Content coming soon.</p>
-      </article>
+    <!-- 뒤집히는 카드: 농업·식량 속 인산염 3가지 (흙 → 작물 → 식탁). 문구는 임시 -->
+    <section class="sub__section reveal">
+      <div class="sub__section-head">
+        <h2 class="sub__h2">From rock to table</h2>
+      </div>
+      <div class="flips">
+        <button type="button" class="flip" aria-pressed="false" data-cursor="Flip">
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__top"><span>01</span><span>↻</span></span>
+              <span class="flip__sym flip__sym--word">Fertilizer</span>
+              <span class="flip__name">From rock to field</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__title">Fertilizer</span>
+              <span class="flip__text">Phosphate rock is turned into phosphoric acid, then into fertilizers such as DAP and MAP. Most of the phosphate mined in the world ends up on farmland.</span>
+              <span class="flip__fact">Morocco is one of the world's largest phosphate fertilizer exporters</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="flip flip--key" aria-pressed="false" data-cursor="Flip">
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__top"><span>02</span><span>↻</span></span>
+              <span class="flip__sym flip__sym--word">Crops</span>
+              <span class="flip__name">Energy for growth</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__title">Crops</span>
+              <span class="flip__text">Phosphorus from phosphate carries energy inside every plant cell. It grows strong roots and turns flowers into fruit and seeds.</span>
+              <span class="flip__fact">No other nutrient can replace it</span>
+            </span>
+          </span>
+        </button>
+        <button type="button" class="flip" aria-pressed="false" data-cursor="Flip">
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__top"><span>03</span><span>↻</span></span>
+              <span class="flip__sym flip__sym--word">Livestock</span>
+              <span class="flip__name">Strong bones</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__title">Livestock</span>
+              <span class="flip__text">Phosphates are added to animal feed to build strong bones and healthy growth in cattle, poultry and fish.</span>
+              <span class="flip__fact">From the field to our table</span>
+            </span>
+          </span>
+        </button>
+      </div>
     </section>
 
     <a class="sub__next" href="industry.html" data-cursor="Next">
-      <span><small>Next</small>Industry and Battery Advanced Industries</span>
+      <span>Industry and Battery Advanced Industries</span>
       <span aria-hidden="true">→</span>
     </a>
   </main>
 
   <script src="../js/cursor.js"></script>
+  <script src="../js/sub.js"></script>
 </body>
 </html>

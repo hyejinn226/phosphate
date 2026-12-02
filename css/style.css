@@ -45,7 +45,7 @@ a { color: inherit; text-decoration: none; }
   background: linear-gradient(135deg, #dedede, #c8c8c8);
 }
 .media::after {
-  content: attr(data-ph);
+  content: none;   /* 빈 사진 칸의 파일 경로 표시 끔 (다시 보려면 attr(data-ph)) */
   position: absolute;
   left: 0; right: 0; bottom: 0;
   padding: 10px 14px;
@@ -540,7 +540,7 @@ body.is-ready .scroll-pill { opacity: 1; }
 .process__pin {
   position: relative;
   height: 100vh;
-  padding: 9vh var(--gutter) 6vh;
+  padding: 7vh var(--gutter) 6vh;
   display: flex;
   flex-direction: column;
 }
@@ -553,28 +553,28 @@ body.is-ready .scroll-pill { opacity: 1; }
   padding-bottom: 18px;
   border-bottom: 1px solid rgba(255, 255, 255, .85);
 }
-.process__body {
-  flex: 1;
+.process__body {          /* 제목 바로 아래: 왼쪽 큰 사진 + 오른쪽 아래 설명 */
   display: grid;
-  grid-template-columns: minmax(260px, 28vw) 1fr;
-  gap: 6vw;
-  align-items: center;
+  grid-template-columns: minmax(300px, 48vw) 1fr;
+  gap: 4vw;
+  align-items: end;
+  margin-top: 3vh;
 }
 .process__media {
   position: relative;
-  aspect-ratio: 400 / 275;
+  aspect-ratio: 19 / 10;
   border-radius: 24px;
   overflow: hidden;
   background: #111;
 }
 .process__media .media { position: absolute; inset: 0; }
 .process__info { justify-self: end; max-width: 540px; text-align: right; margin-right: clamp(0px, 13vw - 40px, 150px); /* 우측 내비와 겹치지 않게 */ }
-.process__icon { width: 46px; height: 46px; margin: 0 0 20px auto; }
+.process__icon { width: clamp(84px, 9vw, 150px); height: clamp(84px, 9vw, 150px); margin: 0 0 4vh auto; }   /* 설명 위 빈 공간의 큰 아이콘 */
 .process__icon svg {
   width: 100%; height: 100%;
   fill: none;
   stroke: #fff;
-  stroke-width: 1.3;
+  stroke-width: .8;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -595,54 +595,19 @@ body.is-ready .scroll-pill { opacity: 1; }
 .process__more.is-on { opacity: 1; visibility: visible; }
 
 .timeline { --p: 0; margin-top: auto; padding-top: 4vh; }
-.timeline__track { position: relative; height: 22px; }
-.timeline__line {
-  position: absolute;
-  left: 11px; right: 0; top: 50%;
-  height: 1px;
-  background: rgba(255, 255, 255, .28);
-}
-.timeline__fill {
-  position: absolute; left: 0; top: 0; height: 100%;
-  width: calc(var(--p) * (100% - 11px));
-  background: #fff;
-}
-.timeline__dot {
-  position: absolute;
-  top: 50%;
-  left: calc(11px + var(--p) * (100% - 22px));
-  width: 22px; height: 22px;
-  margin: -11px 0 0 -11px;
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-  background: #000;
-}
-.timeline__steps { list-style: none; position: relative; height: 54px; margin-top: 10px; }
-.timeline__steps li {
-  position: absolute;
-  top: 0;
-  left: calc(11px + var(--pos) * (100% - 22px));
-}
-.timeline__steps li::before {   /* 눈금 */
-  content: '';
-  position: absolute;
-  left: 0; top: -22px;
-  width: 1px; height: 12px;
-  background: rgba(255, 255, 255, .5);
-}
-.timeline__steps li:first-child::before { display: none; }
+/* 선·원 없이 숫자만 (현재 단계는 흰색, 나머지는 회색) */
+.timeline__track { display: none; }
+.timeline__steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+.timeline__steps li { text-align: center; }
 .timeline__steps button {
-  display: block;
-  margin-left: -11px;
-  padding: 4px 0;
-  text-align: left;
+  padding: 8px 16px;
   color: rgba(255, 255, 255, .35);
-  transition: color .4s;
+  transition: color .6s;
 }
 .timeline__steps button:hover { color: rgba(255, 255, 255, .7); }
 .timeline__steps li.is-active button { color: #fff; }
-.timeline__steps b { display: block; font-size: 16px; font-weight: 700; }
-.timeline__steps span { display: block; font-size: 12px; font-weight: 300; margin-top: 4px; letter-spacing: .02em; }
+.timeline__steps b { display: block; font-size: clamp(16px, 1.2vw, 20px); font-weight: 700; }
+.timeline__steps span { display: none; }
 
 /* =========================================================
    5. GALLERY — processing
@@ -898,7 +863,8 @@ body.is-ready .scroll-pill { opacity: 1; }
   .process__pin { padding-top: 10vh; }
   .process__body { grid-template-columns: 1fr; gap: 4vh; align-content: center; }
   .process__info { justify-self: start; text-align: left; }
-  .process__icon { margin-left: 0; }
+  .process__icon { margin-left: 0; width: 72px; height: 72px; margin-bottom: 2vh; }
+  .process__icon svg { stroke-width: 1.1; }
   .timeline__steps span { display: none; }
 
   .gallery__pin { height: auto; padding: 18vh 0 10vh; gap: 0; }

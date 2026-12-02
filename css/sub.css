@@ -57,7 +57,152 @@
 }
 .sub__next small { display: block; font-size: 12px; font-weight: 300; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
 
+/* ---------- 섹션 공통 ---------- */
+.sub__section { margin-top: 16vh; }
+.sub__section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 6vh;
+}
+.sub__h2 { font-size: clamp(26px, 2.6vw, 44px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.sub__h2 small { display: block; margin-bottom: 12px; font-size: 12px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.sub__hint { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.sub__note { margin-top: 20px; font-size: 12px; font-weight: 300; color: var(--muted); }
+
+/* 스크롤하면 은은하게 떠오름 */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 1.2s var(--ease-out), transform 1.4s var(--ease-out); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- 농업: 뒤집히는 카드 (N · P · K) ---------- */
+.flips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+.flip {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  perspective: 1600px;
+  text-align: left;
+}
+.flip__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 1.1s var(--ease);
+}
+.flip:hover .flip__inner { transform: translateY(-6px); }
+.flip.is-flipped .flip__inner { transform: rotateY(180deg); }
+.flip.is-flipped:hover .flip__inner { transform: translateY(-6px) rotateY(180deg); }
+.flip__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(22px, 2.4vw, 40px);
+  border-radius: 28px;
+  -webkit-backface-visibility: hidden;
+          backface-visibility: hidden;
+}
+.flip__front { background: #f0f0f0; color: #0a0a0a; }
+.flip__back { background: #141414; color: #fff; transform: rotateY(180deg); }
+.flip--key .flip__front { background: #0a0a0a; color: #fff; }   /* 인(P) 카드 강조 */
+.flip--key .flip__back { background: #fff; color: #0a0a0a; box-shadow: inset 0 0 0 1px var(--line); }
+.flip__top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .6; }
+.flip__sym { font-size: clamp(90px, 11vw, 200px); font-weight: 800; line-height: .85; letter-spacing: -.04em; }
+.flip__sym--word { font-size: clamp(30px, 3.1vw, 56px); line-height: 1; letter-spacing: -.03em; }   /* 원소 기호 대신 단어일 때 */
+.flip__name { font-size: clamp(18px, 1.5vw, 26px); font-weight: 600; }
+.flip__title { display: block; font-size: clamp(20px, 1.7vw, 30px); font-weight: 700; letter-spacing: -.01em; }
+.flip__text { display: block; font-size: clamp(14px, 1vw, 17px); font-weight: 300; line-height: 1.6; opacity: .85; }
+.flip__fact { font-size: 13px; font-weight: 400; padding-top: 16px; border-top: 1px solid currentColor; opacity: .7; }
+
+/* ---------- 산업: 비교 슬라이더 (NMC ↔ LFP) ---------- */
+.compare {
+  --pos: 50%;
+  position: relative;
+  aspect-ratio: 16 / 8;
+  border-radius: 28px;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+}
+.compare__side {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(24px, 3.4vw, 56px);
+}
+.compare__side--a { background: #ececec; color: #0a0a0a; }
+.compare__side--b { background: #0b0b0b; color: #fff; align-items: flex-end; text-align: right; clip-path: inset(0 0 0 var(--pos)); }
+.compare__tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
+.compare__title { margin-top: 10px; font-size: clamp(26px, 3vw, 52px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
+.compare__specs { width: min(42%, 460px); }
+.compare__specs div { display: flex; flex-direction: column; gap: 4px; padding: 12px 0; border-top: 1px solid currentColor; border-color: rgba(127, 127, 127, .35); }
+.compare__specs dt { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; opacity: .55; }
+.compare__specs dd { font-size: clamp(13px, 1vw, 16px); font-weight: 400; }
+.compare__handle {
+  position: absolute;
+  top: 0; bottom: 0;
+  left: var(--pos);
+  width: 2px;
+  margin-left: -1px;
+  background: #888;
+  z-index: 3;
+}
+.compare__knob {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 56px; height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  letter-spacing: -.1em;
+}
+
+/* ---------- 생활용품: 탭 메뉴 ---------- */
+.tabs__list { display: flex; gap: 8px; flex-wrap: wrap; }
+.tab {
+  padding: 12px 24px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 400;
+  color: #555;
+  transition: background .5s, color .5s, border-color .5s;
+}
+.tab:hover { border-color: #000; color: #000; }
+.tab[aria-selected="true"] { background: #0a0a0a; border-color: #0a0a0a; color: #fff; }
+.tabs__panel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; margin-top: 5vh; }
+.tabs__panel[hidden] { display: none; }
+.tabs__panel.is-in .item { animation: itemIn 1s var(--ease-out) both; }
+.tabs__panel.is-in .item:nth-child(2) { animation-delay: .1s; }
+.tabs__panel.is-in .item:nth-child(3) { animation-delay: .2s; }
+@keyframes itemIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.item .media { aspect-ratio: 4 / 3; border-radius: 22px; }
+.item h3 { margin-top: 20px; font-size: 20px; font-weight: 600; }
+.item p { margin-top: 10px; font-size: 15px; font-weight: 300; line-height: 1.6; color: #555; }
+
 @media (max-width: 767px) {
   .sub__grid { grid-template-columns: 1fr; gap: 40px; }
   .sub__hero { aspect-ratio: 4 / 3; border-radius: 20px; }
+  .sub__section-head { flex-direction: column; align-items: flex-start; }
+  .flips { grid-template-columns: 1fr; gap: 16px; }
+  .flip { aspect-ratio: 4 / 3; }
+  .compare { aspect-ratio: 3 / 4; }
+  .compare__specs { width: 46%; }
+  .compare__specs dd { font-size: 12px; }
+  .tabs__panel { grid-template-columns: 1fr; gap: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+  .flip__inner { transition-duration: .01s; }
 }

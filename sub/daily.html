@@ -13,48 +13,95 @@
   <script>document.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG')t.classList.add('is-missing')},true);</script>
 </head>
 <body>
-  <!-- 서브페이지 틀: 내용은 아직 비어 있음 -->
+  <!-- 서브페이지 03: 생활용품 — 탭 메뉴 -->
   <div class="page-reveal" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
   <header class="sub__head">
     <a class="sub__back" href="../index.html#uses" data-cursor="Back">← Back</a>
-    <span class="sub__crumb">Applications of Phosphates — 03</span>
   </header>
 
   <main class="sub__main">
-    <p class="sub__eyebrow">Applications 03</p>
     <h1 class="sub__title">Daily supplies</h1>
-    <p class="sub__lead">Content coming soon.</p>
+    <p class="sub__lead">You met phosphate this morning without knowing it — in your toothpaste, your breakfast and the water from your tap.</p>
 
     <div class="media sub__hero" data-ph="assets/images/uses/daily.jpg">
       <img src="../assets/images/uses/daily.jpg" alt="">
     </div>
 
-    <section class="sub__grid">
-      <article class="sub__block">
-        <div class="media" data-ph="sub image 01"></div>
-        <h2>Section 01</h2>
-        <p>Content coming soon.</p>
-      </article>
-      <article class="sub__block">
-        <div class="media" data-ph="sub image 02"></div>
-        <h2>Section 02</h2>
-        <p>Content coming soon.</p>
-      </article>
-      <article class="sub__block">
-        <div class="media" data-ph="sub image 03"></div>
-        <h2>Section 03</h2>
-        <p>Content coming soon.</p>
-      </article>
+    <!-- 탭 메뉴: 음식 / 위생 / 세탁 (문구는 임시, 사진은 assets/images/sub/ 에 넣기) -->
+    <section class="sub__section reveal">
+      <div class="sub__section-head">
+        <h2 class="sub__h2">Where do you find it?</h2>
+        <div class="tabs__list" role="tablist" aria-label="Categories">
+          <button type="button" class="tab" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="true">Food</button>
+          <button type="button" class="tab" role="tab" id="tab-hygiene" aria-controls="panel-hygiene" aria-selected="false" tabindex="-1">Hygiene</button>
+          <button type="button" class="tab" role="tab" id="tab-laundry" aria-controls="panel-laundry" aria-selected="false" tabindex="-1">Laundry</button>
+        </div>
+      </div>
+
+      <div class="tabs__panel is-in" role="tabpanel" id="panel-food" aria-labelledby="tab-food">
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/food-cola.jpg"><img src="../assets/images/sub/food-cola.jpg" alt=""></div>
+          <h3>Cola</h3>
+          <p>Phosphoric acid gives cola its sharp, tangy taste.</p>
+        </article>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/food-baking.jpg"><img src="../assets/images/sub/food-baking.jpg" alt=""></div>
+          <h3>Baking powder</h3>
+          <p>Phosphate salts release gas so bread and cakes rise.</p>
+        </article>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/food-cheese.jpg"><img src="../assets/images/sub/food-cheese.jpg" alt=""></div>
+          <h3>Processed cheese</h3>
+          <p>Phosphates help cheese melt smoothly without separating.</p>
+        </article>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-hygiene" aria-labelledby="tab-hygiene" hidden>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/hygiene-toothpaste.jpg"><img src="../assets/images/sub/hygiene-toothpaste.jpg" alt=""></div>
+          <h3>Toothpaste</h3>
+          <p>Calcium phosphate gently polishes teeth, and fluoride phosphates protect enamel.</p>
+        </article>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/hygiene-water.jpg"><img src="../assets/images/sub/hygiene-water.jpg" alt=""></div>
+          <h3>Tap water</h3>
+          <p>Small amounts of phosphate protect water pipes from corrosion.</p>
+        </article>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/hygiene-supplement.jpg"><img src="../assets/images/sub/hygiene-supplement.jpg" alt=""></div>
+          <h3>Supplements</h3>
+          <p>Calcium phosphate is used in vitamins and mineral tablets.</p>
+        </article>
+      </div>
+
+      <div class="tabs__panel" role="tabpanel" id="panel-laundry" aria-labelledby="tab-laundry" hidden>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/laundry-detergent.jpg"><img src="../assets/images/sub/laundry-detergent.jpg" alt=""></div>
+          <h3>Detergent</h3>
+          <p>Phosphates soften hard water so soap cleans better — now limited in many countries.</p>
+        </article>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/laundry-dishwasher.jpg"><img src="../assets/images/sub/laundry-dishwasher.jpg" alt=""></div>
+          <h3>Dishwasher tablets</h3>
+          <p>They help remove grease and stop limescale from building up.</p>
+        </article>
+        <article class="item">
+          <div class="media" data-ph="assets/images/sub/laundry-rust.jpg"><img src="../assets/images/sub/laundry-rust.jpg" alt=""></div>
+          <h3>Rust remover</h3>
+          <p>Phosphoric acid turns rust into a layer that can be wiped away.</p>
+        </article>
+      </div>
     </section>
 
     <a class="sub__next" href="agriculture.html" data-cursor="Next">
-      <span><small>Next</small>Agriculture and Food Production</span>
+      <span>Agriculture and Food Production</span>
       <span aria-hidden="true">→</span>
     </a>
   </main>
 
   <script src="../js/cursor.js"></script>
+  <script src="../js/sub.js"></script>
 </body>
 </html>
