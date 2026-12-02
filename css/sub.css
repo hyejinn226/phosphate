@@ -117,6 +117,20 @@
 .flip__text { display: block; font-size: clamp(14px, 1vw, 17px); font-weight: 300; line-height: 1.6; opacity: .85; }
 .flip__fact { font-size: 13px; font-weight: 400; padding-top: 16px; border-top: 1px solid currentColor; opacity: .7; }
 
+/* 앞면 사진: 사진이 있으면 흰 글자 + 위아래 옅은 그림자, 없으면 원래 회색 카드 그대로 */
+.flip__photo { position: absolute; inset: 0; z-index: 0; border-radius: inherit; overflow: hidden; }
+.flip__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s var(--ease-out); }
+.flip__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .4) 0%, rgba(0, 0, 0, .18) 35%, rgba(0, 0, 0, .18) 55%, rgba(0, 0, 0, .65) 100%);   /* 가운데 큰 제목도 읽히게 전체를 살짝 어둡게 */
+}
+.flip__photo:has(img.is-missing) { display: none; }
+.flip__front > :not(.flip__photo) { position: relative; z-index: 1; }
+.flip__front:has(.flip__photo img:not(.is-missing)) { background: #1a1a1a; color: #fff; }
+.flip:hover .flip__photo img { transform: scale(1.04); }
+
 /* ---------- 산업: 비교 슬라이더 (NMC ↔ LFP) ---------- */
 .compare {
   --pos: 50%;
@@ -137,6 +151,14 @@
 }
 .compare__side--a { background: #ececec; color: #0a0a0a; }
 .compare__side--b { background: #0b0b0b; color: #fff; align-items: flex-end; text-align: right; clip-path: inset(0 0 0 var(--pos)); }
+/* 양쪽 배경 사진: NMC는 밝게 덮고, LFP는 어둡게 덮어서 밝음/어두움 대비 유지 */
+.compare__bg { position: absolute; inset: 0; z-index: 0; }
+.compare__bg img { width: 100%; height: 100%; object-fit: cover; }
+.compare__bg::after { content: ''; position: absolute; inset: 0; }
+.compare__side--a .compare__bg::after { background: rgba(236, 236, 236, .8); }
+.compare__side--b .compare__bg::after { background: rgba(8, 8, 8, .6); }
+.compare__bg:has(img.is-missing) { display: none; }
+.compare__side > :not(.compare__bg) { position: relative; z-index: 1; }
 .compare__tag { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .6; }
 .compare__title { margin-top: 10px; font-size: clamp(26px, 3vw, 52px); font-weight: 800; line-height: 1; letter-spacing: -.02em; }
 .compare__specs { width: min(42%, 460px); }
